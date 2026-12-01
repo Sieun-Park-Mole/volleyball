@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>배구 대회 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday school sports desk: lively, tidy, quick to scan
+   IDEA the gym itself: a court seen from above holds the standings, a bracket board leads to the final, a set-by-set scoreboard holds each match
+   PICTURE the blue court split by the net for the group stage, then the bracket ending in the final card
+   COLOUR free-zone blue ground band, court blue, white lines, ball yellow for winners, orange for deuce
+   TYPE Black Han Sans titles, IBM Plex Sans KR text, Barlow Condensed scores
+   LAYOUT roster first, then the court, then bracket and final preview, records, scoreboards by day; everything stacks below 700px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1326);--ink:light-dark(#0f1b33,#e8eefc);--soft:light-dark(#56627c,#a3b3d6);--rule:light-dark(#dbe2f0,#26345a);--panel:light-dark(#f3f6fd,#111d3a);--free:light-dark(#163f9e,#0c2667);--court:light-dark(#1f58d1,#153e98);--ball:#ffd21f;--deuce:light-dark(#c94f08,#ff8f45);--blue:light-dark(#1f58d1,#86abff);--onc:#d6e2ff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.date b,.vh2 b{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3vw,32px)}
+.top{background:var(--free);color:#fff}
+.lede{font-size:17px;margin:12px 0 0;max-width:46em;color:var(--onc)}
+.lede b{color:#fff}
+.lede a{color:#fff;font-weight:700;text-underline-offset:3px;white-space:nowrap}
+.sub2{font-size:24px;margin-top:clamp(26px,3.4vw,36px)}
+.court{margin-top:14px;background:var(--court);border:3px solid #fff;display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr)}
+.net{background:repeating-linear-gradient(0deg,#fff 0 3px,rgba(255,255,255,.3) 3px 7px);border-inline:2px solid #fff}
+.half{padding:clamp(16px,2.4vw,28px)}
+.half h3{margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font:400 clamp(24px,2.6vw,30px)/1.1 "Black Han Sans","IBM Plex Sans KR",sans-serif}
+.half h3 small{font:500 14px/1.4 "IBM Plex Sans KR",sans-serif;color:var(--onc)}
+.st{width:100%;border-collapse:collapse;margin-top:12px}
+.st th{font-size:13px;font-weight:500;color:var(--onc);text-align:right;padding:6px;border-bottom:2px solid rgba(255,255,255,.7);white-space:nowrap}
+.st th:nth-child(1){text-align:center}
+.st th:nth-child(2){text-align:left}
+.st td{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.22);text-align:right;white-space:nowrap;vertical-align:middle}
+.st td.t{text-align:left;white-space:normal;width:100%}
+.rk{font:700 22px/1 "Barlow Condensed",sans-serif;text-align:center!important;width:2.4em}
+.rk span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%}
+.lead .rk span{background:var(--ball);color:#10203f}
+.n{font:600 19px/1.15 "Barlow Condensed","IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.n small{display:block;font:500 13px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--onc)}
+.tm{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer;display:flex;align-items:center;width:100%;border-radius:6px;padding:4px 8px;margin:-4px -8px;min-height:44px}
+.tm b{font-size:18px}
+.tm:hover b{text-decoration:underline;text-underline-offset:3px}
+.tm:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.tm[aria-pressed=true]{background:rgba(255,255,255,.16)}
+.roster{margin-top:clamp(22px,3vw,30px)}
+.roster h2{font-size:24px}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:12px}
+.rg h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--onc)}
+.rg ul{list-style:none;margin:0;padding:0}
+.rg li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid rgba(255,255,255,.25)}
+.rg li:last-child{border-bottom:1px solid rgba(255,255,255,.25)}
+.rg li b{font-size:17px;line-height:1.6}
+.ppl{display:flex;flex-wrap:wrap;gap:4px 14px;line-height:1.6}
+.pn{white-space:nowrap}
+.cap i{font-style:normal;font-size:13px;margin-left:3px;padding:0 5px;border:1px solid currentColor;border-radius:4px}
+.hint{margin:14px 0 0;font-size:14px;color:var(--onc)}
+.tour{background:var(--panel)}
+.kick{margin:8px 0 0;color:var(--soft)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.2fr);align-items:center;margin-top:22px}
+.bk-in{display:grid;grid-auto-rows:1fr;gap:18px}
+.card{display:block;background:var(--bg);border:1.5px solid var(--rule);border-radius:12px;padding:14px 18px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--blue)}
+a.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:14px;color:var(--soft);margin-bottom:4px}
+.lab b{color:var(--blue)}
+.tr{display:flex;align-items:center;gap:8px;padding:7px 0}
+.tr+.tr{border-top:1px solid var(--rule)}
+.tr b{font-size:18px}
+.sc{margin-left:auto;font:700 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
+.sc.sm{font:600 16px/1.2 "IBM Plex Sans KR",sans-serif}
+.tr.win .sc{color:var(--ink)}
+.cn{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.w{background:var(--ball);color:#10203f;font-weight:700;font-size:13px;border-radius:4px;padding:0 6px;line-height:20px;white-space:nowrap}
+.join{align-self:stretch;position:relative}
+.join::before{content:"";position:absolute;left:0;width:50%;top:calc(25% - 4.5px);bottom:calc(25% - 4.5px);border:3px solid var(--court);border-left:0;border-radius:0 10px 10px 0}
+.join::after{content:"";position:absolute;left:50%;right:0;top:calc(50% - 1.5px);height:3px;background:var(--court)}
+.fin{background:var(--court);border-color:var(--court);color:#fff;padding:20px 22px}
+.fin .lab{color:var(--onc)}
+.fin .lab b{color:var(--ball);font-size:17px}
+.fin .tr{padding:12px 0}
+.fin .tr+.tr{border-color:rgba(255,255,255,.3)}
+.fin .tr b{font:400 clamp(22px,2.6vw,28px)/1.1 "Black Han Sans","IBM Plex Sans KR",sans-serif}
+.fin .sc{color:var(--onc)}
+.fin .tr.win .sc{color:#fff}
+.fin .cn{color:var(--onc)}
+a.fin:hover{border-color:var(--ball)}
+.pill{display:inline-block;font-size:14px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.fin .pill{color:var(--ball)}
+.pvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px 48px;align-items:end}
+.vsx{margin-top:22px}
+.vh2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.vh2 b{font-size:clamp(24px,3vw,32px)}
+.vh2 b:last-child{text-align:right}
+.vh2 span{font-size:14px;color:var(--soft);padding-bottom:4px}
+.mr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 9em minmax(0,1fr) 3.6em;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.mr .v{font:700 24px/1 "Barlow Condensed","IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mr .v.l{text-align:left}
+.mr .v.r{text-align:right}
+.mr .v.best{color:var(--blue)}
+.mr .lt{grid-column:1/3;text-align:left}
+.mr .rt{grid-column:4/6;text-align:right}
+.lbl{text-align:center;font-size:14px;font-weight:500;line-height:1.35}
+.lbl small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.trk{height:14px;background:var(--rule);border-radius:7px;display:flex;overflow:hidden}
+.trk.l{justify-content:flex-end}
+.bar{height:100%;border-radius:7px;background:var(--soft)}
+.bar.best{background:var(--court)}
+.say{margin:0;font-size:17px;font-weight:500;max-width:46em;padding-left:16px;border-left:3px solid var(--ball)}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:24px;margin-top:18px}
+.rec{border-top:2px solid var(--ink);padding-top:10px}
+.rec .big{font:700 clamp(40px,5vw,52px)/1 "Barlow Condensed","IBM Plex Sans KR",sans-serif;color:var(--blue)}
+.rec .big span{font:700 20px/1 "IBM Plex Sans KR",sans-serif;margin-left:4px}
+.rec p{margin:6px 0 0;font-weight:700}
+.rec ul{list-style:none;margin:4px 0 0;padding:0;font-size:14px;color:var(--soft)}
+.rec a{color:inherit;text-underline-offset:3px}
+.rec a:hover{color:var(--blue)}
+.res{border-top:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 16px/1 "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip:focus-visible,.clear:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--court);border-color:var(--court);color:#fff}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0;padding:10px 14px;background:var(--panel);border-radius:8px;font-weight:500}
+.note[hidden]{display:none}
+.clear{font:inherit;font-size:15px;color:var(--blue);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px 24px;padding-block:22px;border-bottom:1px solid var(--rule)}
+.day:first-of-type{margin-top:12px}
+.date{margin:0;padding-top:6px}
+.date b{display:block;font-size:26px}
+.date span{font-size:15px;color:var(--soft);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.board{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px 8px;scroll-margin-top:80px}
+.board header{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:4px}
+.board header b{color:var(--blue)}
+.board header .pill{margin-left:auto;color:var(--blue)}
+.pend{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:16px 4px 14px}
+.pend b{font-size:19px}
+.pend span{color:var(--soft);font-size:14px}
+.sb{width:100%;border-collapse:collapse}
+.sb th,.sb td{padding:7px 4px}
+.sb thead th{font-size:13px;font-weight:500;color:var(--soft);text-align:center;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:bottom}
+.sb thead em{display:block;font-style:normal;font-weight:700;color:var(--deuce);line-height:1.2}
+.sb tbody th{text-align:left;font-weight:400;width:100%}
+.nm{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nm b{font-size:16px}
+.sb td{text-align:center;font:600 23px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;width:2.6em;color:var(--soft)}
+.sb td.up{color:var(--ink);font-weight:700}
+.sb td.tot{font-size:27px;font-weight:700;color:var(--ink);border-left:1px solid var(--rule)}
+.sb tr.win td.tot{background:var(--ball);color:#10203f}
+.sb tbody tr+tr th,.sb tbody tr+tr td{border-top:1px solid var(--rule)}
+.legend{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.legend em{font-style:normal;font-weight:700;color:var(--deuce)}
+.foot{padding-block:24px 36px;font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-x:auto}
+.board.hit{animation:hit 2.6s ease-out}
+@keyframes hit{0%,45%{box-shadow:0 0 0 4px var(--ball)}100%{box-shadow:0 0 0 4px transparent}}
+@media(prefers-reduced-motion:reduce){.board.hit{animation:none;box-shadow:0 0 0 4px var(--ball)}}
+@media(max-width:780px){.court{grid-template-columns:minmax(0,1fr)}.net{height:12px;border-inline:0;border-block:2px solid #fff;background:repeating-linear-gradient(90deg,#fff 0 3px,rgba(255,255,255,.3) 3px 7px)}}
+@media(max-width:900px){.pvg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bk{grid-template-columns:minmax(0,1fr)}.bk-in{grid-auto-rows:auto}.join{height:34px}.join::before{display:none}.join::after{left:calc(50% - 1.5px);right:auto;width:3px;top:0;height:100%}}
+@media(max-width:600px){.rg{grid-template-columns:minmax(0,1fr);gap:18px}.day{grid-template-columns:minmax(0,1fr);gap:10px}.date{display:flex;align-items:baseline;gap:10px;padding-top:0}.date b{display:inline;font-size:22px}.st th,.st td{padding:8px 4px}.sb th,.sb td{padding:6px 3px}.sb td{font-size:21px}.board{padding:10px 12px 6px}.mr{grid-template-columns:3em minmax(0,1fr) 6.6em minmax(0,1fr) 3em;gap:6px}.mr .v{font-size:20px}.lbl{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1 id="h1">배구 대회, 이제 결승만 남았다</h1>
+    <p class="lede">조별 리그에서는 <b>A조와 B조 모두 1팀</b>이 2전 전승으로 조 1위에 올랐습니다. 준결승에서는 A조 1팀이 B조 2팀을 2:0으로, B조 1팀이 A조 3팀을 2:1로 꺾었습니다. <span id="lf">결승은 <b>12월 1일 점심, A조 1팀과 B조 1팀</b>의 대결입니다.</span> <a href="#bracket">대진표 보기</a></p>
+    <section class="roster" aria-labelledby="hro">
+      <h2 id="hro">조 편성</h2>
+      <div class="rg">
+        <div><h3>A조</h3><ul id="rA"></ul></div>
+        <div><h3>B조</h3><ul id="rB"></ul></div>
+      </div>
+    </section>
+    <h2 class="sub2" id="hst">조별 리그 순위</h2>
+    <div class="court" role="group" aria-labelledby="hst">
+      <section class="half" aria-labelledby="ha"><h3 id="ha">A조 <small>3경기 모두 종료</small></h3>
+        <table class="st"><thead><tr><th>순위</th><th>팀</th><th>전적</th><th>세트</th><th>점수</th></tr></thead><tbody id="stA"></tbody></table>
+      </section>
+      <div class="net" aria-hidden="true"></div>
+      <section class="half" aria-labelledby="hb"><h3 id="hb">B조 <small>3경기 모두 종료</small></h3>
+        <table class="st"><thead><tr><th>순위</th><th>팀</th><th>전적</th><th>세트</th><th>점수</th></tr></thead><tbody id="stB"></tbody></table>
+      </section>
+    </div>
+    <p class="hint">팀 이름을 누르면 그 팀의 경기만 모아 볼 수 있어요. 점수는 득실차, 아래 작은 숫자는 총 득점과 실점입니다.</p>
+  </div>
+</header>
+
+<section class="band tour" id="bracket" aria-labelledby="hbk">
+  <div class="wrap">
+    <h2 id="hbk">토너먼트</h2>
+    <div class="bk" id="bk"></div>
+  </div>
+</section>
+
+<section class="band" id="final" aria-labelledby="hpv">
+  <div class="wrap">
+    <h2 id="hpv">결승 미리보기</h2>
+    <p class="kick">두 팀이 결승 전까지 치른 경기 기준입니다.</p>
+    <div class="pvg"><div class="vsx" id="pv"></div><p class="say" id="say"></p></div>
+  </div>
+</section>
+
+<section class="band res" aria-labelledby="hr">
+  <div class="wrap">
+    <h2 id="hr">기록으로 본 대회</h2>
+    <div class="recs" id="recs"></div>
+  </div>
+</section>
+
+<section class="band res" id="results" aria-labelledby="hm">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="hm">경기별 결과</h2>
+      <div class="chips" role="group" aria-label="경기 고르기">
+        <button class="chip" data-f="all" aria-pressed="true">전체</button>
+        <button class="chip" data-f="group-a" aria-pressed="false">A조</button>
+        <button class="chip" data-f="group-b" aria-pressed="false">B조</button>
+        <button class="chip" data-f="tournament" aria-pressed="false">토너먼트</button>
+      </div>
+    </div>
+    <p class="note" id="note" hidden><span id="noteText"></span><button class="clear" id="clear">전체 경기 보기</button></p>
+    <div id="days"></div>
+    <p class="legend">‘–’는 앞의 두 세트로 승부가 나서 치르지 않은 세트, <em>듀스</em>는 14:14 이후 2점 차가 날 때까지 이어진 세트입니다.</p>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">조 편성은 일정 조율로 바뀐 최종 편성 기준입니다. 이름 옆 ‘대표’는 팀 대표자입니다.</div>
+</footer>
+
+<script>
+{
+const T={
+  a1:{g:'A',n:1,m:['김예성','신승원','홍은택','김민후','황준서','이시안','김용준','채연우'],c:'김예성'},
+  a2:{g:'A',n:2,m:['김창우','허조영','김동희','오지성','이재원','박준호','황용재','박정현'],c:'김창우'},
+  a3:{g:'A',n:3,m:['김태용','이홍규','남궁준','최윤우','김규한','민성원','윤창서','조유신'],c:'김태용'},
+  b1:{g:'B',n:1,m:['오지호','이솔','이승준','서이준','김승현','김민기','조성용','이주원'],c:'오지호'},
+  b2:{g:'B',n:2,m:['김동건','유재우','손정우','김지오','김재우','노유진','김도균','이건우'],c:'김동건'},
+  b3:{g:'B',n:3,m:['장태하','정진희','최준우','이준빈','김동규','임준호','홍승욱','김동현'],c:'장태하'}
+};
+const STAGE={g:'조별 리그',sf:'준결승',f:'결승'};
+/* 세트 점수는 [앞 팀, 뒤 팀] 순서 */
+const M=[
+  {d:'2026-11-23',s:'점심',st:'g',t:['a2','a3'],x:[[11,15],[16,14],[8,15]]},
+  {d:'2026-11-23',s:'자유',st:'g',t:['b1','b3'],x:[[15,12],[15,9]]},
+  {d:'2026-11-24',s:'점심',st:'g',t:['b1','b2'],x:[[18,16],[15,11]]},
+  {d:'2026-11-24',s:'간식',st:'g',t:['a1','a2'],x:[[15,6],[15,10]]},
+  {d:'2026-11-25',s:'저녁',st:'g',t:['a1','a3'],x:[[15,8],[15,10]]},
+  {d:'2026-11-25',s:'간식',st:'g',t:['b2','b3'],x:[[15,9],[15,5]]},
+  {d:'2026-11-27',s:'점심',st:'sf',t:['a1','b2'],x:[[17,15],[15,9]]},
+  {d:'2026-11-30',s:'점심',st:'sf',t:['a3','b1'],x:[[15,13],[12,15],[9,15]]},
+  {d:'2026-12-01',s:'점심',st:'f',t:['a1','b1'],x:[[15,10],[10,15],[15,13]]}
+];
+M.forEach((m,i)=>{
+  m.id='match-'+(i+1);m.g=m.st==='g'?T[m.t[0]].g:null;m.sw=[0,0];m.pt=[0,0];
+  m.x.forEach(([p,q])=>{m.sw[p>q?0:1]++;m.pt[0]+=p;m.pt[1]+=q});
+  m.done=Math.max(m.sw[0],m.sw[1])>=2;
+  m.w=m.done?(m.sw[0]>m.sw[1]?0:1):-1;
+  m.deuce=m.x.map(([p,q])=>Math.max(p,q)>15);
+});
+const played=M.filter(m=>m.done);
+const tn=k=>`${T[k].g}조 ${T[k].n}팀`;
+const ro=n=>[0,3,6].includes(n%10)?'으로':'로';
+const vs=m=>m.st==='g'?`${m.g}조 ${T[m.t[0]].n}팀 vs ${T[m.t[1]].n}팀`:`${STAGE[m.st]} ${tn(m.t[0])} vs ${tn(m.t[1])}`;
+const WD=['일','월','화','수','목','금','토'];
+const md=d=>{const t=new Date(d+'T00:00:00');return `${t.getMonth()+1}월 ${t.getDate()}일`};
+const wd=d=>WD[new Date(d+'T00:00:00').getDay()]+'요일';
+const tally=list=>{
+  const S={};for(const k in T)S[k]={k,w:0,l:0,sw:0,sl:0,pf:0,pa:0,sets:[]};
+  list.forEach(m=>m.t.forEach((k,j)=>{const r=S[k],o=1-j;if(m.w===j)r.w++;else r.l++;r.sw+=m.sw[j];r.sl+=m.sw[o];r.pf+=m.pt[j];r.pa+=m.pt[o];m.x.forEach(s=>r.sets.push({me:s[j],op:s[o]}))}));
+  return S;
+};
+
+/* 조 편성과 조별 리그 순위 */
+const G=tally(played.filter(m=>m.st==='g'));
+const rank=g=>Object.values(G).filter(r=>T[r.k].g===g).sort((a,b)=>b.w-a.w||(b.sw-b.sl)-(a.sw-a.sl)||(b.pf-b.pa)-(a.pf-a.pa));
+const sign=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const names=k=>T[k].m.map(n=>n===T[k].c?`<span class="pn cap">${n}<i>대표</i></span>`:`<span class="pn">${n}</span>`).join('');
+const stRows=g=>rank(g).map((r,i)=>`<tr${i===0?' class="lead"':''}><td class="rk"><span>${i+1}</span></td><td class="t"><button class="tm" data-f="team-${r.k}" aria-pressed="false"><b>${T[r.k].n}팀</b></button></td><td class="n">${r.w}승 ${r.l}패</td><td class="n">${r.sw}-${r.sl}</td><td class="n">${sign(r.pf-r.pa)}<small>${r.pf}-${r.pa}</small></td></tr>`).join('');
+document.getElementById('stA').innerHTML=stRows('A');
+document.getElementById('stB').innerHTML=stRows('B');
+const roster=g=>Object.keys(T).filter(k=>T[k].g===g).map(k=>`<li><b>${T[k].n}팀</b><span class="ppl">${names(k)}</span></li>`).join('');
+document.getElementById('rA').innerHTML=roster('A');
+document.getElementById('rB').innerHTML=roster('B');
+
+/* 토너먼트 대진표 */
+const fin=M.find(m=>m.st==='f');
+const semis=M.filter(m=>m.st==='sf');
+const tRow=(m,j)=>`<div class="tr${m.w===j?' win':''}"><b>${tn(m.t[j])}</b>${m.w===j?`<span class="w">${m.st==='f'?'우승':'승'}</span>`:''}<span class="sc">${m.done?m.sw[j]:''}</span></div>`;
+const semiCard=m=>`<a class="card" href="#${m.id}"><div class="lab"><b>준결승</b><span>${md(m.d)} ${m.s}</span></div>${tRow(m,0)}${tRow(m,1)}</a>`;
+const seedCard=k=>{const r=G[k],first=rank(T[k].g)[0].k===k;
+  return `<div class="card"><div class="lab"><b>${T[k].g}조 ${first?'1위':''}</b><span>조별 리그</span></div><div class="tr"><b>${tn(k)}</b><span class="sc sm">${r.w}승 ${r.l}패</span></div><p class="cn">조별 리그 세트 득실 ${r.sw}-${r.sl}${first?', 조 1위로 결승 진출':', 결승 진출'}</p></div>`};
+const finCard=m=>`<a class="card fin" href="#${m.id}"><div class="lab"><b>결승</b><span>${md(m.d)} ${wd(m.d)} ${m.s}</span></div>${tRow(m,0)}${tRow(m,1)}<p class="cn">${m.done?m.x.map((s,i)=>`${i+1}세트 ${s[0]}:${s[1]}`).join(', '):'<span class="pill">결과 대기</span>'}</p></a>`;
+if(fin){
+  const viaSemi=fin.t.map(k=>semis.find(m=>m.done&&m.t[m.w]===k));
+  const left=fin.t.map((k,i)=>viaSemi[i]?semiCard(viaSemi[i]):seedCard(k)).join('');
+  document.getElementById('bk').innerHTML=`<div class="bk-in">${left}</div><div class="join" aria-hidden="true"></div>${finCard(fin)}`;
+}
+
+/* 결승 미리보기: 결승 전까지의 기록 */
+const pvBox=document.getElementById('pv'),say=document.getElementById('say');
+if(fin){
+  const P=tally(played.filter(m=>m.st!=='f')),[a,b]=fin.t,ra=P[a],rb=P[b];
+  const per=(r,key)=>r[key]/(r.sw+r.sl);
+  const gap=s=>Math.abs(s.me-s.op);
+  const close=r=>r.sets.reduce((x,s)=>gap(s)<gap(x)?s:x);
+  const bigWin=r=>r.sets.filter(s=>s.me>s.op).reduce((x,s)=>gap(s)>gap(x)?s:x);
+  const sc2=s=>`${s.me}:${s.op}`;
+  const rows=[
+    {l:'전적',a:`${ra.w}승 ${ra.l}패`,b:`${rb.w}승 ${rb.l}패`},
+    {l:'세트',a:`${ra.sw}-${ra.sl}`,b:`${rb.sw}-${rb.sl}`},
+    {l:'세트당 득점',bar:true,hi:true,a:per(ra,'pf'),b:per(rb,'pf')},
+    {l:'세트당 실점',sub:'낮을수록 좋음',bar:true,hi:false,a:per(ra,'pa'),b:per(rb,'pa')},
+    {l:'가장 접전이었던 세트',a:sc2(close(ra)),b:sc2(close(rb))},
+    {l:'가장 크게 이긴 세트',a:sc2(bigWin(ra)),b:sc2(bigWin(rb))}
+  ];
+  const lbl=r=>`<div class="lbl">${r.l}${r.sub?`<small>${r.sub}</small>`:''}</div>`;
+  pvBox.innerHTML=`<div class="vh2"><b>${tn(a)}</b><span>vs</span><b>${tn(b)}</b></div>`+rows.map(r=>{
+    if(!r.bar)return `<div class="mr"><span class="v lt">${r.a}</span>${lbl(r)}<span class="v rt">${r.b}</span></div>`;
+    const mx=Math.max(r.a,r.b),ba=r.a===r.b?'':(r.hi?r.a>r.b:r.a<r.b)?'best':'',bb=r.a===r.b?'':ba?'':'best';
+    return `<div class="mr"><span class="v l ${ba}">${r.a.toFixed(1)}</span><div class="trk l"><div class="bar ${ba}" style="width:${(r.a/mx*100).toFixed(1)}%"></div></div>${lbl(r)}<div class="trk"><div class="bar ${bb}" style="width:${(r.b/mx*100).toFixed(1)}%"></div></div><span class="v r ${bb}">${r.b.toFixed(1)}</span></div>`;
+  }).join('');
+  const met=played.some(m=>m.st!=='f'&&m.t.includes(a)&&m.t.includes(b));
+  const clean=ra.sl===0&&rb.sl===0;
+  say.textContent=(met?'두 팀은 결승 전에도 한 번 맞붙었습니다.':'두 팀은 결승 전까지 한 번도 맞붙은 적이 없습니다.')+(clean?' 두 팀 모두 결승 전까지 한 세트도 내주지 않았습니다.':'');
+  if(fin.done){
+    const W=fin.t[fin.w],L=fin.t[1-fin.w];
+    const tw=tally(played)[W];
+    document.getElementById('h1').textContent=tw.l===0?`${tn(W)}, ${tw.w}전 전승 우승`:`${tn(W)}, 배구 대회 우승`;
+    document.getElementById('lf').innerHTML=`${md(fin.d)} 결승에서는 <b>${tn(W)}</b>이 ${tn(L)}을 세트 스코어 ${fin.sw[fin.w]}:${fin.sw[1-fin.w]}${ro(fin.sw[1-fin.w])} 꺾고 우승했습니다.`;
+    document.getElementById('hpv').textContent='결승 전 두 팀의 기록';
+  }
+}else document.getElementById('final').hidden=true;
+
+/* 기록 */
+const full=played.filter(m=>m.x.length===3);
+const ds=[];let big={d:-1};
+played.forEach(m=>m.x.forEach((s,i)=>{if(m.deuce[i])ds.push({m,i,s});const d=Math.abs(s[0]-s[1]);if(d>big.d)big={d,m,i,s}}));
+const clean=Object.values(tally(played)).filter(r=>r.sw+r.sl>0&&r.sl===0);
+const cnt=st=>played.filter(m=>m.st===st).length;
+const link=(m,txt)=>`<a href="#${m.id}">${txt}</a>`;
+const sc=s=>`${s[0]}:${s[1]}`;
+const pending=fin&&!fin.done;
+const recs=[
+  {v:played.length,u:'경기',p:pending?'지금까지 치른 경기':'모든 경기 종료',li:[`조별 리그 ${cnt('g')}경기, 준결승 ${cnt('sf')}경기${cnt('f')?', 결승 1경기':''}`].concat(pending?[`결승은 ${md(fin.d)} ${fin.s}`]:[])},
+  {v:full.length,u:'경기',p:'3세트까지 간 경기',li:full.map(m=>link(m,`${vs(m)}, ${m.sw[0]}:${m.sw[1]}`))},
+  {v:ds.length,u:'세트',p:'듀스까지 간 세트',li:ds.map(o=>link(o.m,`${vs(o.m)} ${o.i+1}세트 ${sc(o.s)}`))},
+  {v:big.d,u:'점',p:'한 세트 최대 점수 차',li:[link(big.m,`${vs(big.m)} ${big.i+1}세트 ${sc(big.s)}`)]},
+  {v:clean.length,u:'팀',p:'한 세트도 내주지 않은 팀',li:clean.map(r=>`${tn(r.k)}, ${r.sw}세트 모두 승리`)}
+];
+document.getElementById('recs').innerHTML=recs.filter(r=>r.v>0).map(r=>`<div class="rec"><div class="big">${r.v}<span>${r.u}</span></div><p>${r.p}</p><ul>${r.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* 경기별 결과 */
+const board=m=>{
+  const tag=m.st==='g'?`${m.g}조`:STAGE[m.st];
+  if(!m.done)return `<article class="board" id="${m.id}" aria-label="${md(m.d)} ${m.s} ${vs(m)}"><header><b>${tag}</b><span>${m.s} 경기</span><span class="pill">결과 대기</span></header><div class="pend"><b>${tn(m.t[0])}</b><span>vs</span><b>${tn(m.t[1])}</b></div></article>`;
+  const head=[0,1,2].map(i=>`<th scope="col">${i+1}세트${m.deuce[i]?'<em>듀스</em>':''}</th>`).join('');
+  const row=j=>{const k=m.t[j],win=m.w===j,label=m.st==='g'?`${T[k].n}팀`:tn(k);
+    const cells=[0,1,2].map(i=>{const s=m.x[i];if(!s)return '<td title="치르지 않음">–</td>';return `<td class="${s[j]>s[1-j]?'up':''}">${s[j]}</td>`}).join('');
+    return `<tr class="${win?'win':''}"><th scope="row"><span class="nm"><b>${label}</b>${win?`<span class="w">${m.st==='f'?'우승':'승'}</span>`:''}</span></th>${cells}<td class="tot">${m.sw[j]}</td></tr>`};
+  return `<article class="board" id="${m.id}" aria-label="${md(m.d)} ${m.s} ${vs(m)}"><header><b>${tag}</b><span>${m.s} 경기</span></header><div class="scroll"><table class="sb"><thead><tr><th scope="col"><span class="vh">팀</span></th>${head}<th scope="col">세트</th></tr></thead><tbody>${row(0)}${row(1)}</tbody></table></div></article>`;
+};
+
+const out=document.getElementById('days'),note=document.getElementById('note'),noteText=document.getElementById('noteText'),res=document.getElementById('results');
+const chips=[...document.querySelectorAll('.chip')],tms=[...document.querySelectorAll('.tm')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const valid=f=>f==='all'||f==='tournament'||/^group-[ab]$/.test(f)||/^team-[ab][123]$/.test(f);
+const pick=f=>M.filter(m=>f==='all'||(f==='tournament'?m.st!=='g':f.startsWith('group-')?m.g===f.slice(6).toUpperCase():m.t.includes(f.slice(5))));
+const apply=f=>{
+  const list=pick(f),days=[...new Set(list.map(m=>m.d))];
+  out.innerHTML=days.map(d=>`<section class="day"><h3 class="date"><b>${md(d)}</b><span>${wd(d)}</span></h3><div class="grid">${list.filter(m=>m.d===d).map(board).join('')}</div></section>`).join('');
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===f)));
+  tms.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+  if(f.startsWith('team-')){const t=T[f.slice(5)];noteText.textContent=`${t.g}조 ${t.n}팀 경기 ${list.length}개만 보는 중`;note.hidden=false}else note.hidden=true;
+};
+const route=scroll=>{
+  const h=location.hash.slice(1);
+  if(M.some(m=>m.id===h)){
+    apply('all');const el=document.getElementById(h);
+    el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+    el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');return;
+  }
+  if(valid(h)){apply(h);if(scroll&&h!=='all')res.scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  apply('all');
+  if(['bracket','final','results'].includes(h))document.getElementById(h).scrollIntoView({behavior:reduce?'auto':'smooth'});
+};
+let wantScroll=false;
+const go=(f,scroll)=>{if(location.hash==='#'+f){route(scroll);return}wantScroll=scroll;location.hash=f};
+chips.forEach(c=>c.addEventListener('click',()=>go(c.dataset.f,false)));
+tms.forEach(b=>b.addEventListener('click',()=>go(b.dataset.f,true)));
+document.getElementById('clear').addEventListener('click',()=>go('all',false));
+window.addEventListener('hashchange',()=>{route(wantScroll);wantScroll=false});
+route(true);
+}
+</script>
+</body>
+</html>
